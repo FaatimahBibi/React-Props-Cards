@@ -1,0 +1,296 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "helvetica neue", Arial, sans-serif;
+}
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+}
+
+/* ========================================
+   PAGE CONTAINER - Main wrapper
+   ======================================== */
+.page-container {
+  min-height: 100vh;
+  width: 100%;
+  background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+  padding: 40px 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ========================================
+   HEADER SECTION - Title & description
+   ======================================== */
+.header-section {
+  text-align: center;
+  margin-bottom: 50px;
+  padding: 30px 40px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  max-width: 800px;
+  width: 100%;
+}
+
+.header-section h1 {
+  font-size: 48px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -1px;
+  margin-bottom: 8px;
+}
+
+.header-section .subtitle {
+  font-size: 20px;
+  color: #b0b0b0;
+  margin-bottom: 10px;
+}
+
+.header-section .subtitle .highlight {
+  color: #c3d786;
+  font-weight: 600;
+  background: rgba(245, 87, 108, 0.15);
+  padding: 2px 12px;
+  border-radius: 6px;
+  border: 1px solid rgba(245, 87, 108, 0.3);
+}
+
+.header-section .description {
+  font-size: 14px;
+  color: #8b8b8b;
+  margin-top: 5px;
+  letter-spacing: 0.5px;
+}
+
+.header-section .description strong {
+  color: #57a2e3;
+}
+
+/* ========================================
+   STATS BADGES - Job count & info
+   ======================================== */
+.stats {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  margin-top: 15px;
+  flex-wrap: wrap;
+}
+
+.stat-badge {
+  background: rgba(255, 255, 255, 0.08);
+  color: #e0e0e0;
+  padding: 6px 18px;
+  border-radius: 20px;
+  font-size: 13px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(5px);
+}
+
+/* ========================================
+   CARDS CONTAINER - Grid of job cards
+   ======================================== */
+.parent {
+  min-height: 100vh;
+  width: 100%;
+  max-width: 1400px;
+  padding: 0 10px;
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+/* ========================================
+   JOB CARD - Individual card
+   ======================================== */
+.job-card {
+  height: 330px;
+  width: 280px;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 25px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex-shrink: 0;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.job-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+/* ========================================
+   CARD HEADER - Logo + Save button
+   ======================================== */
+.job-card-header {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.company-logo-wrapper {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.company-logo {
+  height: 42px;
+  width: 42px;
+  border-radius: 50%;
+  border: 1px solid #dadada;
+  padding: 3px;
+  object-fit: cover;
+  object-position: center;
+}
+
+.save-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #dadada;
+  padding: 4px 10px;
+  font-size: 10px;
+  border-radius: 5px;
+  gap: 4px;
+  background-color: transparent;
+  color: #8b8b8b;
+  cursor: pointer;
+  transition: all 0.3s;
+  white-space: nowrap;
+}
+
+.save-btn:hover {
+  background-color: #f0f0f0;
+  border-color: #f5576c;
+  color: #f5576c;
+}
+
+/* ========================================
+   JOB DETAILS - Company, title, tags
+   ======================================== */
+.job-details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.company-name {
+  font-size: 16px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.post-date {
+  font-size: 9px;
+  font-weight: 400;
+  color: #aeaeae;
+}
+
+.job-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 5px 0;
+  line-height: 1.2;
+  color: #1a1a2e;
+}
+
+.job-tags {
+  display: flex;
+  margin-top: 10px;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.tag {
+  font-size: 10px;
+  background-color: #e4e4e4;
+  color: #202020;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+/* ========================================
+   CARD FOOTER - Salary + Apply button
+   ======================================== */
+.job-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1.5px solid #d7d7d7ce;
+  padding-top: 12px;
+  margin-top: 5px;
+}
+
+.salary-location {
+  display: flex;
+  flex-direction: column;
+}
+
+.salary {
+  font-size: 17px;
+  font-weight: 600;
+  color: #4caf50;
+  margin-bottom: 2px;
+}
+
+.location {
+  font-size: 10px;
+  color: #8b8b8b;
+}
+
+.apply-btn {
+  background-color: #1a1a2e;
+  color: white;
+  padding: 8px 18px;
+  border: none;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  white-space: nowrap;
+}
+
+.apply-btn:hover {
+  background-color: #f5576c;
+  transform: scale(1.05);
+  box-shadow: 0 5px 20px rgba(245, 87, 108, 0.4);
+}
+
+/* ========================================
+   FOOTER - Bottom of page
+   ======================================== */
+.footer {
+  margin-top: 60px;
+  padding: 20px 40px;
+  text-align: center;
+  color: #bebed2;
+  font-size: 14px;
+  border-top: 1px solid rgba(180, 168, 168, 0.26);
+  width: 100%;
+  max-width: 1400px;
+}
+
+.footer p {
+  letter-spacing: 0.5px;
+}
